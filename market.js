@@ -396,4 +396,5 @@
   rv.addEventListener("change", function () { if (rv.checked && location.hash.indexOf("#market") !== 0) go("#market"); });
   [hm, sv].forEach(function (r) { r.addEventListener("change", function () { if (r.checked) setMeta(); }); });
   if (location.hash.indexOf("#market") === 0) { hm.checked = false; route(); }
+  else { try { loadCats().catch(function () {}); } catch (e) {} } /* warm cache so the tab opens fast */
 })();

@@ -163,7 +163,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   };
-  api.price = function (n) { return Number(n).toLocaleString("fr-FR").replace(/ | /g, " ") + " دج"; };
+  api.price = function (n) { return "\u2066" + Number(n).toLocaleString("en-US") + "\u2069 \u062f\u062c"; };
   api.ago = function (iso) {
     var s = Math.max(1, Math.floor((Date.now() - Date.parse(iso)) / 1000));
     if (s < 60) return "الآن";
