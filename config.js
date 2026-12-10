@@ -7,8 +7,8 @@ window.CAB_CONFIG = {
   instagram: "https://www.instagram.com/cab.inside?evlk=NTl3cWd5ZThxdGhh",
   tiktok: "https://www.tiktok.com/@cab.inside?_r=1&_t=ZS-9C69n12kv7l",
   products: {
-    "double-sided-scarf": { status: "low", price: 150000 },
-    "1932-cab-cap": { status: "low", price: 200000 },
+    "double-sided-scarf": { status: "low", price: 1500 },
+    "1932-cab-cap": { status: "low", price: 2000 },
     "les-doyens-des-aures": { status: "soldout" }
   }
 };
