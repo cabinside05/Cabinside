@@ -528,3 +528,4 @@ input,select,textarea{border-radius:10px;border-width:1.5px;border-color:rgba(16
 .brand-logo,.f-logo{border-radius:50%;object-fit:cover}
 .intro-sub{margin-top:.5rem;font-size:clamp(.9rem,1.5vw,1.05rem);line-height:1.5;opacity:.72;max-width:42em}
 .pdp-story{margin:0 0 1.4rem;padding-inline-start:14px;border-inline-start:3px solid var(--red);font-size:1rem;line-height:1.7}
+.wa-float{display:inline-flex;align-items:center;gap:.5em}.wa-float .wa-ic{flex:none;display:block}
