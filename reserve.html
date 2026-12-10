@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="title.reserve">Reserve — CAB INSIDE</title>
+<meta name="description" content="Reserve a CAB INSIDE piece. Local pickup in Batna, advance payment arrangement for other wilayas, confirmed with you before anything ships.">
+<meta name="theme-color" content="#101010">
+<meta property="og:type" content="website"><meta property="og:site_name" content="CAB INSIDE">
+<meta property="og:title" content="Reserve — CAB INSIDE"><meta property="og:description" content="Reserve a CAB INSIDE piece. Local pickup in Batna, advance payment arrangement for other wilayas, confirmed with you before anything ships.">
+<meta property="og:image" content="scarf-fierte.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&family=Cairo:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('cab-lang');if(l==='fr'||l==='ar'||l==='en'){d.lang=l;d.dir=l==='ar'?'rtl':'ltr';if(q)localStorage.setItem('cab-lang',l)}}catch(e){}})()</script>
+</head>
+<body class="pg-reserve">
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+<header class="site-header"><div class="hdr-in">
+<a class="brand" href="index.html" aria-label="CAB INSIDE — home" data-i18n-attr="aria-label:nav.homelabel"><span class="brand-w">CAB INSIDE</span><span class="brand-y">1932</span></a>
+<nav class="nav-d" aria-label="Main navigation" data-i18n-attr="aria-label:nav.main"><a href="index.html" data-i18n="nav.home">Home</a><a href="drops.html" data-i18n="nav.drops">Drops</a><a href="identity.html" data-i18n="nav.identity">Our Identity</a><a href="insiders.html" data-i18n="nav.insiders">Insiders</a><a href="contact.html" data-i18n="nav.contact">Contact</a></nav>
+<div class="hdr-r"><div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button><button type="button" data-lang="ar" lang="ar">عربي</button></div><a class="btn btn--sm hide-s" href="reserve.html"><span data-i18n="nav.reserve">Reserve</span><span class="arr" aria-hidden="true">→</span></a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-i18n-attr="aria-label:nav.menu"><span></span><span></span></button></div>
+</div></header>
+<div class="menu" id="menu"><nav class="menu-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.main"><a href="index.html" data-i18n="nav.home">Home</a><a href="drops.html" data-i18n="nav.drops">Drops</a><a href="identity.html" data-i18n="nav.identity">Our Identity</a><a href="insiders.html" data-i18n="nav.insiders">Insiders</a><a href="contact.html" data-i18n="nav.contact">Contact</a><a class="btn btn--red" href="reserve.html"><span data-i18n="nav.reserve">Reserve</span><span class="arr" aria-hidden="true">→</span></a></nav>
+<div class="menu-foot"><div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button><button type="button" data-lang="ar" lang="ar">عربي</button></div></div></div>
+<main id="main">
+<section class="pg-head pg-head--red"><div class="wrap"><p class="label"><span class="num">—</span> <span data-i18n="nav.reserve">Reserve</span></p><h1 class="pg-title" data-i18n="rv.title">RESERVE</h1><p class="lead" data-i18n="rv.intro">Fill in the form. We generate a WhatsApp message for you to send us.</p></div><div class="stripe" aria-hidden="true"></div></section>
+<section class="sec sec--paper"><div class="wrap rv-grid">
+<form id="rform" novalidate autocomplete="on">
+<div class="fld" data-f="name"><label for="name" data-i18n="f.name">Full name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="60" required><small class="err" id="name-e" role="alert"></small></div>
+<div class="fld" data-f="phone"><label for="phone" data-i18n="f.phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="phone-h phone-e"><small class="hint" id="phone-h" data-i18n="f.phone.hint">Algerian mobile, e.g. 0550 12 34 56</small><small class="err" id="phone-e" role="alert"></small></div>
+<div class="fld" data-f="product"><label for="product" data-i18n="f.product">Product</label><select id="product" name="product" required></select><small class="err" id="product-e" role="alert"></small></div>
+<div class="fld" data-f="qty"><label for="qty" data-i18n="f.qty">Quantity</label><input id="qty" name="qty" type="number" inputmode="numeric" min="1" max="10" value="1" required><small class="err" id="qty-e" role="alert"></small></div>
+<div class="fld" data-f="wilaya"><label for="wilaya" data-i18n="f.wilaya">Wilaya</label><select id="wilaya" name="wilaya" autocomplete="address-level1" required></select><small class="err" id="wilaya-e" role="alert"></small></div>
+<div class="fld" data-f="muni"><label for="muni" data-i18n="f.muni">Municipality</label><input id="muni" name="muni" type="text" autocomplete="address-level2" maxlength="60" required><small class="err" id="muni-e" role="alert"></small></div>
+<div class="fld" data-f="method"><span class="lbl" data-i18n="f.method">Reservation method</span><output id="method" class="method" for="wilaya" aria-live="polite" data-i18n="f.method.none">Choose a wilaya first</output></div>
+<div class="fld" data-f="notes"><label for="notes" data-i18n="f.notes">Notes (optional)</label><textarea id="notes" name="notes" rows="3" maxlength="400"></textarea><small class="err" id="notes-e" role="alert"></small></div>
+<button class="btn btn--red btn--lg" type="submit"><span data-i18n="f.submit">Prepare WhatsApp message</span><span class="arr" aria-hidden="true">→</span></button>
+</form>
+<aside class="rv-side"><h2 data-i18n="pd.how">How reservation works</h2><div><h3 data-i18n="rs.batna.t">In Batna</h3><p data-i18n="rs.batna.b">Local reservation with local pickup. We coordinate the pickup with you on WhatsApp. No delivery is promised.</p></div><div><h3 data-i18n="rs.other.t">Other wilayas</h3><p data-i18n="rs.other.b">Send a reservation request. We arrange an advance payment with you and confirm before anything is dispatched.</p></div><p class="how-n" data-i18n="rs.note">A reservation is a request. It is only confirmed once we confirm it with you.</p>
+<a class="link-u" data-wa data-wa-optional href="#" target="_blank" rel="noopener"><span data-i18n="wa.direct">Prefer to chat? Message us directly on WhatsApp</span></a></aside>
+</div>
+<div class="wrap"><div class="result" id="result" tabindex="-1" hidden><h2 data-i18n="res.title">Your message is ready</h2><p data-i18n="res.body">Nothing is reserved yet. Send this message on WhatsApp — we confirm with you from there.</p><pre id="msg" dir="auto"></pre><p class="warn" id="nonum" data-i18n="res.nonum" hidden>Our WhatsApp number is not set on this site yet. Copy the message and send it to us directly.</p>
+<div class="result-act"><a class="btn btn--red" id="openwa" href="#" target="_blank" rel="noopener" hidden><span data-i18n="res.open">Open WhatsApp</span><span class="arr" aria-hidden="true">→</span></a><button class="btn btn--dark" type="button" id="copy"><span data-i18n="res.copy">Copy message</span></button></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="f-grid"><div><p class="f-tag">MORE THAN MERCH.<br>IT'S BELONGING.</p><p class="f-note" data-i18n="foot.note">Reservations are requests until we confirm them with you.</p></div>
+<div><h3 data-i18n="foot.explore">Explore</h3><nav class="f-links"><a href="index.html" data-i18n="nav.home">Home</a><a href="drops.html" data-i18n="nav.drops">Drops</a><a href="identity.html" data-i18n="nav.identity">Our Identity</a><a href="insiders.html" data-i18n="nav.insiders">Insiders</a><a href="contact.html" data-i18n="nav.contact">Contact</a><a href="reserve.html" data-i18n="nav.reserve">Reserve</a></nav></div>
+<div><h3 data-i18n="foot.follow">Follow</h3><div class="f-links f-soc"><a data-social="instagram" href="#" rel="noopener" target="_blank">Instagram</a><a data-social="tiktok" href="#" rel="noopener" target="_blank">TikTok</a><a data-wa data-wa-optional href="#" rel="noopener" target="_blank">WhatsApp</a></div></div></div>
+<div class="f-word" aria-hidden="true">CAB INSIDE</div>
+<p class="f-copy" data-i18n="foot.rights">© 2026 CAB INSIDE. Independent brand connected to CAB culture.</p></div></footer>
+<script src="config.js"></script><script src="i18n-data.js"></script><script src="main.js"></script><script src="reserve.js"></script>
+</body></html>
