@@ -29,22 +29,26 @@
   function config() {
     var hasWa = /^\d{8,15}$/.test(C.whatsapp || '');
     doc.querySelectorAll('[data-status-for]').forEach(function (el) {
-      var s = (C.products && C.products[el.getAttribute('data-status-for')] || {}).status === 'soldout';
-      el.classList.toggle('is-soldout', s);
-      el.firstElementChild.setAttribute('data-i18n', s ? 'status.soldout' : 'status.available');
-      el.firstElementChild.textContent = t(s ? 'status.soldout' : 'status.available');
-      var c = el.closest('.card,.row'); if (c) c.classList.toggle('is-soldout-card', s);
+      var st = (C.products && C.products[el.getAttribute('data-status-for')] || {}).status || 'available';
+      var k = 'status.' + (st === 'soldout' ? 'soldout' : st === 'low' ? 'low' : 'available');
+      el.classList.toggle('is-soldout', st === 'soldout'); el.classList.toggle('is-low', st === 'low');
+      el.firstElementChild.setAttribute('data-i18n', k); el.firstElementChild.textContent = t(k);
+      var c = el.closest('.card,.row'); if (c) c.classList.toggle('is-soldout-card', st === 'soldout');
+    });
+    doc.querySelectorAll('[data-price-for]').forEach(function (el) {
+      var pr = (C.products && C.products[el.getAttribute('data-price-for')] || {}).price;
+      if (pr) el.textContent = Number(pr).toLocaleString('en-US') + ' ' + t('cur');
     });
     doc.querySelectorAll('[data-reserve-link]').forEach(function (a) {
       var m = /[?&]p=([^&]+)/.exec(a.getAttribute('href')); if (!m) return;
       var s = (C.products && C.products[m[1]] || {}).status === 'soldout';
       var span = a.querySelector('span[data-i18n]') || a.querySelector('span');
-      if (span) { var k = s ? 'status.soldout.cta' : (a.classList.contains('btn') ? 'pd.reserve' : 'card.reserve'); span.setAttribute('data-i18n', k); span.textContent = t(k); }
+      if (span) { var k = s ? 'status.soldout.cta' : (a.getAttribute('data-rk') || 'card.reserve'); span.setAttribute('data-i18n', k); span.textContent = t(k); }
       if (s) a.setAttribute('href', 'contact.html'); else a.setAttribute('href', 'reserve.html?p=' + m[1]);
     });
     doc.querySelectorAll('a[data-wa]').forEach(function (a) {
       if (hasWa) {
-        var p = a.getAttribute('data-wa-product');
+        var nk = a.getAttribute('data-wa-nk'), p = nk ? t(nk) : a.getAttribute('data-wa-product');
         a.href = waUrl(p ? t('msg.directp') + p : t('msg.direct')); a.classList.remove('is-pending'); a.hidden = false;
       } else if (a.hasAttribute('data-wa-optional')) { a.hidden = true; }
       else { a.removeAttribute('href'); a.classList.add('is-pending'); a.setAttribute('aria-disabled', 'true'); }
@@ -82,11 +86,11 @@
   /* gallery */
   var gm = doc.getElementById('galMain');
   if (gm) {
-    var G = JSON.parse(gm.getAttribute('data-gallery')), gi = doc.getElementById('galImg'), th = doc.querySelectorAll('.thumb');
+    var G = JSON.parse(gm.getAttribute('data-gallery')), gi = doc.getElementById('galImg'), th = doc.querySelectorAll('[data-i]');
     th.forEach(function (b) {
       b.addEventListener('click', function () {
         var g = G[+b.getAttribute('data-i')];
-        th.forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        th.forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-i') === b.getAttribute('data-i')); });
         gi.classList.add('swap');
         setTimeout(function () {
           gi.src = g.src; if (g.srcset) gi.srcset = g.srcset; else gi.removeAttribute('srcset');

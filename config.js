@@ -1,14 +1,13 @@
 /* CAB INSIDE — editable settings. No rebuild needed.
-   whatsapp: international digits only, no "+" or spaces (e.g. "213550123456"). Left empty on purpose: not provided.
-   instagram / tiktok: full profile URLs. Empty = shown as "Link coming soon".
-   products: status "available" | "soldout" (per product slug). */
+   whatsapp: international digits only, no "+" or spaces. instagram / tiktok: full https URLs (empty = "Link coming soon").
+   products[slug].status: "available" | "low" | "soldout"; price in the currency shown by the "cur" text (DA). */
 window.CAB_CONFIG = {
-  whatsapp: "",
-  instagram: "",
-  tiktok: "",
+  formEndpoint: "https://formspree.io/f/mvkrzwbk",
+  whatsapp: "213669819394",
+  instagram: "https://www.instagram.com/cab.inside?evlk=NTl3cWd5ZThxdGhh",
+  tiktok: "https://www.tiktok.com/@cab.inside?_r=1&_t=ZS-9C69n12kv7l",
   products: {
-    "fierte-des-aures": { status: "available" },
-    "le-doyen-des-aures": { status: "available" },
-    "1932-cab-cap": { status: "available" }
+    "double-sided-scarf": { status: "low", price: 150000 },
+    "1932-cab-cap": { status: "low", price: 200000 }
   }
 };
