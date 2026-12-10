@@ -104,3 +104,8 @@
   window.CAB = { t: t, lang: lang, waUrl: waUrl, config: C };
   var initial = lang(); apply(initial);
 })();
+
+(function(){function L(){return document.getElementById("lb")}
+document.addEventListener("click",function(e){var lb=L();if(!lb)return;var f=e.target.closest&&e.target.closest(".rev-grid img");if(f){lb.querySelector("img").src=f.src;lb.hidden=false;return}
+if(!lb.hidden&&(e.target===lb||e.target.closest("button"))){lb.hidden=true}});
+document.addEventListener("keydown",function(e){var lb=L();if(lb&&e.key==="Escape")lb.hidden=true})})();
