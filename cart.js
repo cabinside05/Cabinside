@@ -1,4 +1,4 @@
-/* CAB INSIDE cart — v13: flat 250 DZD delivery per order, Formspree checkout + optional WhatsApp, Buy + Add to Cart, 58 wilayas selector, limited-stock hint, toast, auto-focus validation */
+/* CAB INSIDE cart — v14: Buy + side Add-to-Cart, no artificial stock cap, flat 250 DZD per order, 1-tap cross-sell, delivery incentive, trust line, Formspree checkout + optional WhatsApp, 58 wilayas, toast, auto-focus validation */
 (function () {
   'use strict';
   var d = document, C = window.CAB_CONFIG, FEE = 250;
@@ -28,9 +28,8 @@
     buy: ['Buy', 'Acheter', 'شراء'],
     add: ['Add to cart', 'Ajouter', 'أضف للسلة'],
     added: ['Added ✓', 'Ajouté ✓', 'تمت الإضافة ✓'],
-    maxed: ['Max in cart', 'Max atteint', 'أقصى كمية بالسلة'],
-    oneLeft: ['Only 1 piece left', '1 seule pièce restante', 'قطعة واحدة متبقية فقط'],
-    maxHint: ['Max per order: ', 'Max par commande : ', 'الحد الأقصى للطلبية: '],
+    lowBadge: ['Limited stock', 'Stock limité', 'كمية قليلة'],
+    vlowBadge: ['Very limited stock', 'Quantité très limitée', 'كمية جد محدودة'],
     toastAdded: ['Added to cart', 'Ajouté au panier', 'تمت الإضافة إلى السلة'],
     viewCart: ['View cart', 'Voir le panier', 'عرض السلة'],
     cart: ['Cart', 'Panier', 'السلة'],
@@ -40,6 +39,9 @@
     meet: ['Pickup, Allées Ben Boulaïd: free', 'Retrait aux Allées Ben Boulaïd : gratuit', 'استلام في ممرات بن بولعيد: مجاني'],
     home: ['Within Batna wilaya (per order): 250 DZD', 'Wilaya de Batna (par commande) : 250 DA', 'داخل ولاية باتنة (للطلبية كلها): 250 دج'],
     out: ['Outside the wilaya: after prepayment', 'Hors wilaya : après prépaiement', 'خارج الولاية: بعد دفع مسبق'],
+    flatTip: ['Flat 250 DZD for the whole order — add another piece with zero extra delivery fee.', '250 DA fixe par commande : ajoute une autre pièce sans frais de livraison en plus.', 'توصيل ثابت 250 دج للطلبية كلها — أضف قطعة ثانية بدون أي زيادة في التوصيل.'],
+    xSellT: ['Complete your order', 'Complète ta commande', 'أكمل طلبك'],
+    xAdd: ['+ Add', '+ Ajouter', '+ أضف'],
     wilayaPh: ['Select your wilaya', 'Choisissez votre wilaya', 'اختر ولايتك'],
     wilayaLbl: ['Wilaya', 'Wilaya', 'الولاية'],
     errWilaya: ['Select your wilaya for shipping.', 'Choisissez votre wilaya de livraison.', 'اختر ولايتك للتوصيل خارج الولاية.'],
@@ -56,6 +58,7 @@
     errName: ['Enter your full name.', 'Entrez votre nom complet.', 'أدخل اسمك الكامل.'],
     errPhone: ['Enter a valid Algerian mobile number.', 'Entrez un numéro mobile algérien valide.', 'أدخل رقم هاتف جزائري صالح.'],
     submit: ['Confirm & send order', 'Confirmer et envoyer', 'تأكيد وإرسال الطلب'],
+    trust: ['✓ No payment now · We call you to confirm', '✓ Aucun paiement maintenant · Confirmation par appel', '✓ لا دفع الآن · نتصل بك للتأكيد قبل أي خطوة'],
     sending: ['Sending…', 'Envoi…', 'جارٍ الإرسال…'],
     okTitle: ['Order received!', 'Commande enregistrée !', 'تم تسجيل طلبك بنجاح!'],
     okBody: ['We will call you shortly to confirm your order and arrange pickup or delivery.', 'Nous vous appellerons bientôt pour confirmer votre commande.', 'سنتصل بك قريباً لتأكيد طلبك والاتفاق على الاستلام أو التوصيل.'],
@@ -130,7 +133,7 @@
   }
 
   function open() { render(); if (!dlg.open) dlg.showModal(); }
-  function maxOf(s) { return (C.products[s] && C.products[s].max) || 5; }
+  function maxOf(s) { return (C.products[s] && C.products[s].max) ? C.products[s].max : Infinity; }
   function save() { try { localStorage.setItem('cab-cart', JSON.stringify(mem)); } catch (e) {} render(); }
   function change(s, q) {
     mem[s] = Math.max(0, Math.min((mem[s] || 0) + q, maxOf(s)));
@@ -152,14 +155,12 @@
     d.querySelectorAll('.k-buy').forEach(function (b) { b.textContent = t('buy'); });
     d.querySelectorAll('.k-add').forEach(function (b) {
       if (b.dataset.flash === '1') return;
-      var s = b.dataset.slug;
-      var full = (mem[s] || 0) >= maxOf(s);
-      b.textContent = full ? t('maxed') : t('add');
-      b.disabled = full;
+      b.textContent = t('add');
+      b.disabled = false;
     });
   }
 
-  /* Inject Buy + Add to Cart next to every valid reserve link */
+  /* Inject Buy (primary) + Add to Cart (secondary side option) next to every valid reserve link */
   d.querySelectorAll('a[data-reserve-link]').forEach(function (a) {
     var m = /reserve\.html\?p=([^&]+)/.exec(a.getAttribute('href') || '');
     if (!m || !P[m[1]] || !C.products[m[1]] || C.products[m[1]].status === 'soldout') return;
@@ -176,11 +177,7 @@
 
     var addBtn = btn((isSticky ? 'btn btn--line k-add k-add--sm' : 'btn btn--line btn--sm k-add'), '', function () {
       var cur = mem[slug] || 0, mx = maxOf(slug);
-      if (cur >= mx) {
-        updateProductButtons();
-        return;
-      }
-      mem[slug] = cur + 1;
+      mem[slug] = Math.min(cur + 1, mx);
       lastSuccess = null;
       formErr = '';
       formErrField = '';
@@ -271,16 +268,15 @@
 
     var body = el('div', 'k-body'), foot = el('div', 'k-foot');
     items.forEach(function (s) {
+      var prod = C.products[s];
       var row = el('div', 'k-row'), pic = el('div', 'k-pic'), info = el('div', 'k-info'), q = el('div', 'k-q'), step = el('div', 'k-step'), max = maxOf(s);
       (s === 'double-sided-scarf' ? [P[s].img, 'scarf-back-600.webp'] : [P[s].img]).forEach(function (src) {
         var i = el('img'); i.src = src; i.alt = ''; pic.appendChild(i);
       });
       info.appendChild(el('b', '', P[s].n[li()]));
-      info.appendChild(el('div', 'k-price', money(C.products[s].price * mem[s])));
-      if (C.products[s].max === 1) {
-        info.appendChild(el('div', 'k-stock', t('oneLeft')));
-      } else if (mem[s] >= max) {
-        info.appendChild(el('div', 'k-stock', t('maxHint') + max));
+      info.appendChild(el('div', 'k-price', money(prod.price * mem[s])));
+      if (prod.status === 'low') {
+        info.appendChild(el('div', 'k-stock', prod.label === 'status.vlow' ? t('vlowBadge') : t('lowBadge')));
       }
       var plus = btn('', '+', function () { change(s, 1); });
       plus.disabled = mem[s] >= max;
@@ -296,6 +292,28 @@
       lines.push('- ' + P[s].n[li()] + ' × ' + mem[s]);
     });
 
+    /* One-tap cross-sell: encourage adding another available drop for zero extra delivery */
+    var extras = Object.keys(P).filter(function (s) {
+      return !mem[s] && C.products[s] && C.products[s].status !== 'soldout';
+    });
+    if (extras.length) {
+      var xs = el('div', 'k-xsell');
+      xs.appendChild(el('div', 'k-xsell-t', t('xSellT')));
+      var xlist = el('div', 'k-xsell-l');
+      extras.forEach(function (s) {
+        var c = el('div', 'k-xsell-c');
+        var im = el('img'); im.src = P[s].img; im.alt = ''; c.appendChild(im);
+        var meta = el('div', 'k-xsell-m');
+        meta.appendChild(el('span', 'k-xsell-n', P[s].n[li()]));
+        meta.appendChild(el('span', 'k-xsell-p', money(C.products[s].price)));
+        c.appendChild(meta);
+        c.appendChild(btn('k-xsell-b', t('xAdd'), function () { change(s, 1); pulseIcon(); }));
+        xlist.appendChild(c);
+      });
+      xs.appendChild(xlist);
+      body.appendChild(xs);
+    }
+
     /* Delivery selector — 250 DZD is flat per entire order when way === 'home' */
     var f = el('fieldset');
     f.appendChild(el('legend', '', t('dl')));
@@ -308,6 +326,9 @@
       l.appendChild(el('span', 'k-cost', parts[1]));
       f.appendChild(l);
     });
+    if (way === 'home') {
+      f.appendChild(el('div', 'k-tip', t('flatTip')));
+    }
     body.appendChild(f);
 
     var fee = way === 'home' ? FEE : 0;
@@ -451,6 +472,7 @@
           });
       });
       foot.appendChild(subBtn);
+      foot.appendChild(el('div', 'k-trust', t('trust')));
     }
 
     if (/^\d{8,15}$/.test(C.whatsapp || '')) {

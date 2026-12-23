@@ -587,3 +587,17 @@ input,select,textarea{border-radius:10px;border-width:1.5px;border-color:rgba(16
 .k-toast.is-show{opacity:1;transform:translateY(0)}
 .k-toast-btn{background:#C8281E;color:#fff;border:0;border-radius:8px;padding:7px 12px;font:700 .84rem var(--body);cursor:pointer;white-space:nowrap}
 @media(max-width:700px){body:has(.pd-sticky) .k-toast{inset-block-end:calc(82px + env(safe-area-inset-bottom,0px))}}
+
+/* ===== v14: cross-sell, flat delivery tip, checkout trust line ===== */
+.k-tip{margin:8px 0 0;padding:9px 12px;border-radius:10px;background:#f0f7f2;border:1px solid #cce3d3;color:#1b5e20;font-size:.82rem;font-weight:700;line-height:1.45}
+.k-xsell{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:#f7f7f5;border:1px solid #e6e4df}
+.k-xsell-t{font-weight:800;font-size:.86rem;margin-bottom:8px;color:#101010}
+.k-xsell-l{display:grid;gap:8px}
+.k-xsell-c{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e6e4df;border-radius:10px;padding:6px 8px}
+.k-xsell-c img{width:44px;height:44px;object-fit:contain;border-radius:6px;background:#000;flex:none}
+.k-xsell-m{flex:1;min-width:0;display:grid;gap:2px}
+.k-xsell-n{font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-xsell-p{font-size:.8rem;font-weight:800;color:#1E3FA8}
+.k-xsell-b{background:#101010;color:#fff;border:0;border-radius:8px;padding:6px 10px;font:700 .78rem var(--body);cursor:pointer;white-space:nowrap}
+.k-xsell-b:hover{background:#1E3FA8}
+.k-trust{text-align:center;font-size:.76rem;font-weight:700;color:#1e8e3e;margin-top:6px;line-height:1.4}
