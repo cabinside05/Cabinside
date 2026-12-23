@@ -35,10 +35,16 @@
     cart: ['Cart', 'Panier', 'السلة'],
     empty: ['Your cart is empty', 'Votre panier est vide', 'سلتك فارغة'],
     rm: ['Remove', 'Retirer', 'حذف'],
-    dl: ['Delivery', 'Livraison', 'طريقة الاستلام'],
-    meet: ['Pickup, Allées Ben Boulaïd: free', 'Retrait aux Allées Ben Boulaïd : gratuit', 'استلام في ممرات بن بولعيد: مجاني'],
-    home: ['Within Batna wilaya (per order): 250 DZD', 'Wilaya de Batna (par commande) : 250 DA', 'داخل ولاية باتنة (للطلبية كلها): 250 دج'],
-    out: ['Outside the wilaya: after prepayment', 'Hors wilaya : après prépaiement', 'خارج الولاية: بعد دفع مسبق'],
+    dl: ['Receiving method', 'Mode de réception', 'طريقة الاستلام'],
+    meet: ['Pickup at Allées Ben Boulaïd: free', 'Retrait aux Allées Ben Boulaïd : gratuit', 'استلام من ممرات بن بولعيد: مجاني'],
+    home: ['Delivery inside Batna wilaya: 250 DZD', 'Livraison dans la wilaya de Batna : 250 DA', 'توصيل داخل ولاية باتنة: 250 دج'],
+    out: ['Delivery outside the wilaya: prepaid', 'Livraison hors wilaya : prépayée', 'توصيل خارج الولاية: بعد دفع مسبق'],
+    pickL: ['Pickup', 'Retrait', 'الاستلام'],
+    checkout: ['Checkout', 'Commander', 'إتمام الشراء'],
+    addr: ['Town and address', 'Commune et adresse', 'البلدية والعنوان'],
+    addrIn: ['Address', 'Adresse', 'العنوان'],
+    errAddrIn: ['Enter your address.', 'Entrez votre adresse.', 'أدخل العنوان.'],
+    errAddr: ['Enter your town and address.', 'Entrez votre commune et adresse.', 'أدخل البلدية والعنوان.'],
     flatTip: ['Flat 250 DZD for the whole order — add another piece with zero extra delivery fee.', '250 DA fixe par commande : ajoute une autre pièce sans frais de livraison en plus.', 'توصيل ثابت 250 دج للطلبية كلها — أضف قطعة ثانية بدون أي زيادة في التوصيل.'],
     xSellT: ['Complete your order', 'Complète ta commande', 'أكمل طلبك'],
     xAdd: ['+ Add', '+ Ajouter', '+ أضف'],
@@ -53,7 +59,7 @@
     info: ['Your details', 'Vos coordonnées', 'معلومات الطلب'],
     name: ['Full name', 'Nom complet', 'الاسم الكامل'],
     phone: ['Phone number', 'Numéro de téléphone', 'رقم الهاتف'],
-    phonePh: ['0550 12 34 56', '0550 12 34 56', '0669 81 93 94'],
+    phonePh: ['0550 12 34 56', '0550 12 34 56', '0550 12 34 56'],
     notes: ['Notes / meetup time (optional)', 'Notes / horaire (optionnel)', 'ملاحظات / وقت اللقاء (اختياري)'],
     errName: ['Enter your full name.', 'Entrez votre nom complet.', 'أدخل اسمك الكامل.'],
     errPhone: ['Enter a valid Algerian mobile number.', 'Entrez un numéro mobile algérien valide.', 'أدخل رقم هاتف جزائري صالح.'],
@@ -75,13 +81,14 @@
   function clean(s, n) { return String(s || '').replace(/[\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
   function phoneOk(p) { return /^(0|\+213|00213)[567]\d{8}$/.test(String(p || '').replace(/[\s.\-()]/g, '')); }
 
-  var mem = {}, way = 'meet', fs = { name: '', phone: '', wilaya: '', notes: '', gotcha: '' };
+  var mem = {}, bn = {}, mode = 'cart', way = 'meet', fs = { addr: '', name: '', phone: '', wilaya: '', notes: '', gotcha: '' };
   var lastSuccess = null, formErr = '', formErrField = '', toastTimer = null;
   try { mem = JSON.parse(localStorage.getItem('cab-cart')) || {}; } catch (e) {}
 
-  function list() {
-    return Object.keys(mem).filter(function (s) {
-      return P[s] && mem[s] > 0 && C.products[s] && C.products[s].status !== 'soldout';
+  function list(src) {
+    var m = src || mem;
+    return Object.keys(m).filter(function (s) {
+      return P[s] && m[s] > 0 && C.products[s] && C.products[s].status !== 'soldout';
     });
   }
   function el(tag, cls, text) {
@@ -97,7 +104,7 @@
     return b;
   }
 
-  var icon = btn('k-icon', '', function () { lastSuccess = null; formErr = ''; formErrField = ''; open(); });
+  var icon = btn('k-icon', '', function () { lastSuccess = null; formErr = ''; formErrField = ''; mode = 'cart'; open(); });
   var dlg = el('dialog', 'k-drawer');
   var toast = el('div', 'k-toast');
   toast.hidden = true;
@@ -117,6 +124,7 @@
     toast.appendChild(btn('k-toast-btn', t('viewCart'), function () {
       toast.hidden = true;
       lastSuccess = null;
+      mode = 'cart';
       formErr = '';
       formErrField = '';
       open();
@@ -132,12 +140,14 @@
     }, 3200);
   }
 
+  function mascot() { var i = el('img', 'k-mascot'); i.src = 'mascot.webp'; i.alt = 'CAB INSIDE'; return i; }
   function open() { render(); if (!dlg.open) dlg.showModal(); }
   function maxOf(s) { return (C.products[s] && C.products[s].max) ? C.products[s].max : Infinity; }
   function save() { try { localStorage.setItem('cab-cart', JSON.stringify(mem)); } catch (e) {} render(); }
   function change(s, q) {
-    mem[s] = Math.max(0, Math.min((mem[s] || 0) + q, maxOf(s)));
-    if (mem[s] > 0) lastSuccess = null;
+    var m = mode === 'buy' ? bn : mem;
+    m[s] = Math.max(mode === 'buy' ? 1 : 0, Math.min((m[s] || 0) + q, maxOf(s)));
+    lastSuccess = null;
     save();
   }
   function pulseIcon() {
@@ -171,7 +181,7 @@
       lastSuccess = null;
       formErr = '';
       formErrField = '';
-      if (!mem[slug]) change(slug, 1);
+      mode = 'buy'; bn = {}; bn[slug] = 1;
       open();
     });
 
@@ -211,7 +221,7 @@
   function buildOrderText(items, lines, sum, fee, details) {
     var rows = [
       [t('sub'), money(sum)],
-      [t('fee'), way === 'out' ? t('tbc') : fee ? money(fee) : t('free')],
+      [t(way === 'meet' ? 'pickL' : 'fee'), way === 'out' ? t('tbc') : fee ? money(fee) : t('free')],
       [t('total'), money(sum + fee) + (way === 'out' ? ' + ' + t('fee') : '')]
     ];
     var parts = ['CAB INSIDE'].concat(lines, t(way));
@@ -221,6 +231,7 @@
     if (details) {
       if (details.name) parts.push(t('name') + ': ' + details.name);
       if (details.phone) parts.push(t('phone') + ': ' + details.phone);
+      if (details.addr && way !== 'meet') parts.push(t(way === 'home' ? 'addrIn' : 'addr') + ': ' + details.addr);
       if (details.notes) parts.push(t('notes').split(' (')[0] + ': ' + details.notes);
     }
     parts = parts.concat(rows.map(function (x) { return x.join(': '); }));
@@ -232,20 +243,22 @@
   }
 
   function render() {
-    var items = list(), n = 0, sum = 0, lines = [];
-    items.forEach(function (s) { n += mem[s]; sum += mem[s] * C.products[s].price; });
+    var buying = mode === 'buy', qty = buying ? bn : mem;
+    var old = dlg.querySelector('.k-body'), top = old ? old.scrollTop : 0;
+    var items = list(qty), n = 0, sum = 0, lines = [];
+    items.forEach(function (s) { n += qty[s]; sum += qty[s] * C.products[s].price; });
     updateBadge();
     updateProductButtons();
 
     dlg.textContent = '';
     var head = el('div', 'k-head');
-    head.appendChild(el('h2', '', t('cart') + ' (' + n + ')'));
+    head.appendChild(el('h2', '', buying ? t('checkout') : t('cart') + ' (' + n + ')'));
     head.appendChild(btn('k-x', '×', function () { dlg.close(); }));
     dlg.appendChild(head);
 
     if (lastSuccess) {
       var box = el('div', 'k-ok');
-      box.appendChild(el('div', 'k-ok-ic', '✓'));
+      box.appendChild(mascot());
       box.appendChild(el('h3', '', t('okTitle')));
       box.appendChild(el('p', '', t('okBody')));
       box.appendChild(el('pre', 'k-ok-msg', lastSuccess));
@@ -262,6 +275,7 @@
     }
 
     if (!items.length) {
+      dlg.appendChild(mascot());
       dlg.appendChild(el('p', '', t('empty')));
       return;
     }
@@ -274,30 +288,31 @@
         var i = el('img'); i.src = src; i.alt = ''; pic.appendChild(i);
       });
       info.appendChild(el('b', '', P[s].n[li()]));
-      info.appendChild(el('div', 'k-price', money(prod.price * mem[s])));
+      info.appendChild(el('div', 'k-price', money(prod.price * qty[s])));
       if (prod.status === 'low') {
         info.appendChild(el('div', 'k-stock', prod.label === 'status.vlow' ? t('vlowBadge') : t('lowBadge')));
       }
       var plus = btn('', '+', function () { change(s, 1); });
-      plus.disabled = mem[s] >= max;
+      plus.disabled = qty[s] >= max;
       step.appendChild(btn('', '−', function () { change(s, -1); }));
-      step.appendChild(el('span', '', mem[s]));
+      step.appendChild(el('span', '', qty[s]));
       step.appendChild(plus);
       q.appendChild(step);
-      q.appendChild(btn('k-rm', t('rm'), function () { mem[s] = 0; save(); }));
+      if (!buying) q.appendChild(btn('k-rm', t('rm'), function () { mem[s] = 0; save(); }));
       info.appendChild(q);
       row.appendChild(pic);
       row.appendChild(info);
       body.appendChild(row);
-      lines.push('- ' + P[s].n[li()] + ' × ' + mem[s]);
+      lines.push('- ' + P[s].n[li()] + ' × ' + qty[s]);
     });
 
     /* One-tap cross-sell: encourage adding another available drop for zero extra delivery */
-    var extras = Object.keys(P).filter(function (s) {
+    var xs = null;
+    var extras = buying ? [] : Object.keys(P).filter(function (s) {
       return !mem[s] && C.products[s] && C.products[s].status !== 'soldout';
     });
     if (extras.length) {
-      var xs = el('div', 'k-xsell');
+      xs = el('div', 'k-xsell');
       xs.appendChild(el('div', 'k-xsell-t', t('xSellT')));
       var xlist = el('div', 'k-xsell-l');
       extras.forEach(function (s) {
@@ -311,7 +326,6 @@
         xlist.appendChild(c);
       });
       xs.appendChild(xlist);
-      body.appendChild(xs);
     }
 
     /* Delivery selector — 250 DZD is flat per entire order when way === 'home' */
@@ -320,13 +334,13 @@
     ['meet', 'home', 'out'].forEach(function (v) {
       var l = el('label'), r = el('input'), parts = t(v).split(': ');
       r.type = 'radio'; r.name = 'k-way'; r.checked = way === v;
-      r.onchange = function () { way = v; formErr = ''; formErrField = ''; render(); };
+      r.onchange = function () { if (way !== v) fs.addr = ''; way = v; formErr = ''; formErrField = ''; render(); };
       l.appendChild(r);
       l.appendChild(el('span', 'k-name', parts[0]));
       l.appendChild(el('span', 'k-cost', parts[1]));
       f.appendChild(l);
     });
-    if (way === 'home') {
+    if (way === 'home' && !buying) {
       f.appendChild(el('div', 'k-tip', t('flatTip')));
     }
     body.appendChild(f);
@@ -392,18 +406,27 @@
       gotcha.style.display = 'none'; gotcha.value = fs.gotcha;
       gotcha.oninput = function () { fs.gotcha = gotcha.value; };
 
+      var addrInp = null;
+      if (way !== 'meet') {
+        addrInp = el('input', 'k-inp' + (formErrField === 'addr' ? ' k-inp--bad' : ''));
+        addrInp.autocomplete = 'street-address'; addrInp.placeholder = t(way === 'home' ? 'addrIn' : 'addr'); addrInp.value = fs.addr;
+        addrInp.oninput = function () { fs.addr = addrInp.value; updateWaHref(); };
+        if (formErrField === 'addr') focusTarget = addrInp;
+      }
       cf.appendChild(nameInp);
       cf.appendChild(phoneInp);
+      if (addrInp) cf.appendChild(addrInp);
       cf.appendChild(notesInp);
       cf.appendChild(gotcha);
 
       if (formErr) cf.appendChild(el('p', 'k-err', formErr));
       body.appendChild(cf);
     }
+    if (xs) body.appendChild(xs);
 
     var rows = [
       [t('sub'), money(sum)],
-      [t('fee'), way === 'out' ? t('tbc') : fee ? money(fee) : t('free')],
+      [t(way === 'meet' ? 'pickL' : 'fee'), way === 'out' ? t('tbc') : fee ? money(fee) : t('free')],
       [t('total'), money(sum + fee) + (way === 'out' ? ' + ' + t('fee') : '')]
     ];
     rows.forEach(function (x, i) {
@@ -430,13 +453,16 @@
         if (!phoneOk(phone)) {
           formErr = t('errPhone'); formErrField = 'phone'; render(); return;
         }
+        if (way !== 'meet' && clean(fs.addr, 120).length < 3) {
+          formErr = t(way === 'home' ? 'errAddrIn' : 'errAddr'); formErrField = 'addr'; render(); return;
+        }
         formErr = '';
         formErrField = '';
         subBtn.disabled = true;
         subBtn.textContent = t('sending');
 
         var arItems = items.map(function (s) {
-          return '- ' + P[s].n[2] + ' × ' + mem[s] + ' (' + (C.products[s].price * mem[s]).toLocaleString('en-US') + ' دج)';
+          return '- ' + P[s].n[2] + ' × ' + qty[s] + ' (' + (C.products[s].price * qty[s]).toLocaleString('en-US') + ' دج)';
         }).join('\n');
         var payload = {
           _subject: 'CAB INSIDE — طلب جديد من السلة',
@@ -448,6 +474,7 @@
           subtotal: sum.toLocaleString('en-US') + ' دج',
           delivery_fee: way === 'out' ? T.tbc[2] : (fee ? fee.toLocaleString('en-US') + ' دج (للطلبية كلها)' : T.free[2]),
           total: (sum + fee).toLocaleString('en-US') + ' دج' + (way === 'out' ? ' + التوصيل' : ''),
+          address: way === 'meet' ? '—' : clean(fs.addr, 120),
           notes: notes,
           _gotcha: fs.gotcha || ''
         };
@@ -459,9 +486,9 @@
         })
           .then(function (res) {
             if (!res.ok) throw new Error(res.status);
-            lastSuccess = buildOrderText(items, lines, sum, fee, { name: name, phone: phone, wilaya: fs.wilaya, notes: notes });
-            mem = {};
-            fs = { name: '', phone: '', wilaya: '', notes: '', gotcha: '' };
+            lastSuccess = buildOrderText(items, lines, sum, fee, { name: name, phone: phone, wilaya: fs.wilaya, addr: fs.addr, notes: notes });
+            if (buying) bn = {}; else mem = {};
+            fs = { addr: '', name: '', phone: '', wilaya: '', notes: '', gotcha: '' };
             try { localStorage.setItem('cab-cart', JSON.stringify(mem)); } catch (e) {}
             render();
           })
@@ -487,6 +514,8 @@
     dlg.appendChild(body);
     dlg.appendChild(foot);
 
+    body.scrollTop = top;
+
     if (focusTarget) {
       setTimeout(function () {
         try { focusTarget.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
@@ -497,4 +526,6 @@
 
   new MutationObserver(render).observe(d.documentElement, { attributes: true, attributeFilter: ['lang'] });
   render();
+  var qb = /[?&]buy=([^&]+)/.exec(location.search);
+  if (qb && P[qb[1]] && C.products[qb[1]] && C.products[qb[1]].status !== 'soldout') { mode = 'buy'; bn[qb[1]] = 1; open(); }
 })();

@@ -601,3 +601,6 @@ input,select,textarea{border-radius:10px;border-width:1.5px;border-color:rgba(16
 .k-xsell-b{background:#101010;color:#fff;border:0;border-radius:8px;padding:6px 10px;font:700 .78rem var(--body);cursor:pointer;white-space:nowrap}
 .k-xsell-b:hover{background:#1E3FA8}
 .k-trust{text-align:center;font-size:.76rem;font-weight:700;color:#1e8e3e;margin-top:6px;line-height:1.4}
+
+.k-mascot{display:block;width:130px;height:auto;margin:16px auto 0;background:#fff;border-radius:12px}
+.k-foot .k-wa{padding:6px;border:0;margin:0;text-decoration:underline;font-size:.85rem}
