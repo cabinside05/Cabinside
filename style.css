@@ -556,3 +556,34 @@ input,select,textarea{border-radius:10px;border-width:1.5px;border-color:rgba(16
 .k-send{display:block;text-align:center;padding:14px;border-radius:10px;background:#1E3FA8;color:#fff;text-decoration:none;font-weight:800}
 .k-more{display:block;width:100%;border:0;background:none;color:#101010;text-decoration:underline;padding:10px 0 2px;cursor:pointer}
 #drops .card{display:flex;flex-direction:column}#drops .card-body{flex:1;display:flex;flex-direction:column}#drops .card-t{min-height:2.8em}#drops .card-act{margin-top:auto}
+
+/* ===== v12: Buy + Add to Cart + Formspree checkout ===== */
+.k-acts{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pdp-cta .k-acts{display:flex;flex-wrap:wrap;gap:10px}
+.k-add:disabled{opacity:.55;cursor:default}
+.k-add--sm{padding:.6em .8em;font-size:.82rem;flex:0 0 auto!important;white-space:nowrap}
+.k-icon.k-pulse{animation:kPulse .38s ease}
+@keyframes kPulse{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+.k-form{display:grid;gap:8px;margin:12px 0 16px;padding-top:12px;border-top:1px solid #e6e4df}
+.k-form-t{font-weight:800;font-size:.95rem}
+.k-inp{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #ccc;border-radius:10px;font:400 .92rem var(--body);color:#101010;background:#fff}
+.k-inp:focus{outline:none;border-color:#1E3FA8}
+.k-notes{resize:vertical;min-height:56px}
+.k-err{margin:2px 0 0;color:#C8281E;font-weight:700;font-size:.85rem}
+.k-send{display:block;width:100%;border:0;cursor:pointer;text-align:center;padding:13px;border-radius:10px;background:#1E3FA8;color:#fff;text-decoration:none;font-weight:800;font-size:.95rem}
+.k-send:disabled{opacity:.65;cursor:wait}
+.k-wa{display:block;margin-top:8px;text-align:center;padding:10px;border-radius:10px;border:1.5px solid #1E3FA8;color:#1E3FA8;text-decoration:none;font-weight:700;font-size:.88rem;background:#fff}
+.k-ok{padding:24px 18px;text-align:center;display:grid;gap:10px}
+.k-ok-ic{width:52px;height:52px;margin:0 auto;border-radius:50%;background:#1e8e3e;color:#fff;display:grid;place-items:center;font-size:26px;font-weight:800}
+.k-ok h3{margin:0;font-size:1.15rem}
+.k-ok p{margin:0;font-size:.92rem;line-height:1.55;opacity:.85}
+.k-ok-msg{margin:4px 0;padding:12px;border-radius:10px;background:#f5f5f2;border:1px solid #e6e4df;font:400 .82rem/1.5 var(--body);text-align:start;white-space:pre-wrap;word-break:break-word}
+
+/* ===== v13: limited-stock note, invalid field highlight, toast ===== */
+.k-stock{font-size:.78rem;font-weight:700;color:#C8281E}
+.k-inp--bad{border-color:#C8281E!important;background:#fff5f4}
+.k-toast{position:fixed;inset-inline:16px;inset-block-end:calc(20px + env(safe-area-inset-bottom,0px));z-index:260;max-width:400px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#101010;color:#fff;padding:11px 14px;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28);font:700 .9rem var(--body);opacity:0;transform:translateY(12px);transition:opacity .2s ease,transform .2s ease}
+.k-toast[hidden]{display:none}
+.k-toast.is-show{opacity:1;transform:translateY(0)}
+.k-toast-btn{background:#C8281E;color:#fff;border:0;border-radius:8px;padding:7px 12px;font:700 .84rem var(--body);cursor:pointer;white-space:nowrap}
+@media(max-width:700px){body:has(.pd-sticky) .k-toast{inset-block-end:calc(82px + env(safe-area-inset-bottom,0px))}}

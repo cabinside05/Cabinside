@@ -1,17 +1,18 @@
-# CAB INSIDE — static site (GitHub Pages)
+# CAB INSIDE — Static Storefront (GitHub Pages)
 
-Pure HTML/CSS/JS. No build needed to host. Original brand files are in `assets/original/` (untouched); `assets/img/` holds web-optimised WebP copies.
+Pure HTML/CSS/JS. No build step required. All files live in the root directory.
 
-## Edit before launch — `js/config.js`
-- `whatsapp`: digits only with country code, e.g. `"213550123456"` (not provided yet).
-- `instagram`, `tiktok`: full https URLs (not provided yet).
-- `products[slug].status`: `"available"` or `"soldout"`.
-
-## Texts / new pages
-Edit `i18n_data.py` (EN/FR/AR) or `build.py`, then run `python3 build.py` to regenerate the HTML and `js/i18n-data.js`.
+## Key files
+- `config.js` — editable settings: `formEndpoint` (Formspree), `whatsapp`, `instagram`, `tiktok`, product `status`, `price`, and optional `max` quantity per order.
+- `cart.js` — shopping cart drawer with:
+  - Flat **250 DZD** delivery fee per entire order inside Batna wilaya (free pickup at Allées Ben Boulaïd).
+  - **58-wilaya selector** shown automatically when shipping outside Batna.
+  - **Buy** (`شراء`) + **Add to cart** (`أضف للسلة`) buttons with toast notification.
+  - **Formspree** checkout directly inside the cart (with optional WhatsApp copy).
+- `reserve.html` / `reserve.js` — standalone reservation form backed by Formspree.
+- `style.css` — layout, RTL/LTR styles, and cart drawer styling.
 
 ## Deploy on GitHub Pages
-1. Create a GitHub repo and upload the contents of this folder to the repo root (`index.html` at the top level).
-2. Repo → Settings → Pages → Source: "Deploy from a branch", Branch: `main`, folder `/ (root)` → Save.
-3. Wait ~1 minute; the site is at `https://<user>.github.io/<repo>/`.
-4. After the URL is known, make the `og:image` meta tags absolute (so link previews work).
+1. Upload the contents of this folder to the repository root (`index.html` at top level).
+2. Repo → Settings → Pages → Source: **Deploy from a branch**, Branch: `main`, folder `/ (root)` → Save.
+3. Live site: `https://cabinside05.github.io/Cabinside/`.
