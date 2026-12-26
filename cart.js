@@ -138,7 +138,7 @@
   }
 
   var mem = {}, bn = {}, mode = 'cart', way = 'meet';
-  var fs = { addr: '', name: '', phone: '', wilaya: '', notes: '', gotcha: '' };
+  var fs = { addr: '', name: '', phone: '', wilaya: '', notes: '' };
   var errs = { wilaya: '', name: '', phone: '', addr: '' };
   var netErr = '', lastSuccess = null, lastRef = '', toastTimer = null;
 
@@ -539,12 +539,6 @@
       notesInp.oninput = function () { fs.notes = notesInp.value; updateWaHref(); };
       cf.appendChild(notesInp);
 
-      var gotcha = el('input');
-      gotcha.type = 'text'; gotcha.name = '_gotcha'; gotcha.tabIndex = -1; gotcha.autocomplete = 'off';
-      gotcha.style.display = 'none'; gotcha.value = fs.gotcha;
-      gotcha.oninput = function () { fs.gotcha = gotcha.value; };
-      cf.appendChild(gotcha);
-
       if (netErr) cf.appendChild(el('div', 'k-err-box', netErr));
       body.appendChild(cf);
     }
@@ -627,30 +621,49 @@
           delivery_fee: way === 'out' ? T.tbc[2] : (fee ? fee.toLocaleString('en-US') + ' دج (للطلبية كلها)' : T.free[2]),
           total: (sum + fee).toLocaleString('en-US') + ' دج' + (way === 'out' ? ' + التوصيل' : ''),
           address: way === 'meet' ? '—' : cleanAddr,
-          notes: cleanNotes,
-          _gotcha: fs.gotcha || ''
+          notes: cleanNotes
         };
 
-        fetch(C.formEndpoint, {
-          method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        })
-          .then(function (res) {
-            if (!res.ok) throw new Error(res.status);
+        function sendOrder(attempt) {
+          return fetch(C.formEndpoint, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          })
+            .then(function (res) {
+              return res.json().catch(function () { return {}; }).then(function (body) {
+                if (!res.ok || body.ok === false || (body.errors && body.errors.length)) {
+                  var err = new Error('HTTP ' + res.status);
+                  err.noRetry = res.status >= 400 && res.status < 500;
+                  throw err;
+                }
+                return body;
+              });
+            })
+            .catch(function (err) {
+              if (attempt < 1 && !err.noRetry) {
+                return new Promise(function (resolve) { setTimeout(resolve, 1200); })
+                  .then(function () { return sendOrder(attempt + 1); });
+              }
+              throw err;
+            });
+        }
+
+        sendOrder(0)
+          .then(function () {
             var msg = buildOrderText(ref, lines, sum, fee, { name: cleanName, phone: cleanPhone, wilaya: fs.wilaya, addr: cleanAddr, notes: cleanNotes });
             lastRef = ref;
             lastSuccess = msg;
             savedReceipt = { ref: ref, msg: msg };
             try { localStorage.setItem('cab-last-order', JSON.stringify(savedReceipt)); } catch (e) {}
             if (buying) bn = {}; else mem = {};
-            fs = { addr: '', name: '', phone: '', wilaya: '', notes: '', gotcha: '' };
+            fs = { addr: '', name: '', phone: '', wilaya: '', notes: '' };
             errs = { wilaya: '', name: '', phone: '', addr: '' };
             try { localStorage.setItem('cab-cart', JSON.stringify(mem)); } catch (e) {}
             render();
           })
-          .catch(function () {
-            netErr = t('fail');
+          .catch(function (err) {
+            netErr = t('fail') + (err && err.message && err.message.indexOf('HTTP ') === 0 ? ' (' + err.message + ')' : '');
             subBtn.disabled = false;
             subBtn.textContent = t('submit');
             render();
