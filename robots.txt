@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cabinside05.github.io/Cabinside/sitemap.xml

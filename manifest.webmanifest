@@ -1,0 +1,23 @@
+{
+  "name": "CAB INSIDE — متجر ثقافة شباب أوراس باتنة",
+  "short_name": "CAB INSIDE",
+  "description": "أكثر من مجرد منتجات. إنه الانتماء. إصدارات محدودة مستوحاة من شباب أوراس باتنة 1932.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101010",
+  "theme_color": "#101010",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "favicon-cab-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "cab-inside-logo-r.png",
+      "sizes": "400x400",
+      "type": "image/png"
+    }
+  ]
+}
