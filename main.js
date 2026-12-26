@@ -67,28 +67,6 @@
       if (c) c.classList.toggle('is-soldout-card', st === 'soldout');
     });
 
-    /* Dynamic featured main product (order: -1 + localized badge) */
-    var feat = C.featuredProduct || '';
-    doc.querySelectorAll('.card[data-slug]').forEach(function (c) {
-      var slug = c.getAttribute('data-slug');
-      var isFeat = !!feat && slug === feat && ((C.products && C.products[slug] || {}).status !== 'soldout');
-      c.classList.toggle('is-featured', isFeat);
-      var oldB = c.querySelector('.featured-badge');
-      if (isFeat) {
-        if (!oldB) {
-          var imgWrap = c.querySelector('.card-img');
-          if (imgWrap) {
-            oldB = doc.createElement('span');
-            oldB.className = 'featured-badge';
-            oldB.setAttribute('data-i18n', 'badge.featured');
-            imgWrap.appendChild(oldB);
-          }
-        }
-        if (oldB) oldB.textContent = t('badge.featured');
-      } else if (oldB) {
-        oldB.remove();
-      }
-    });
 
     doc.querySelectorAll('[data-price-for]').forEach(function (el) {
       var slug = el.getAttribute('data-price-for');

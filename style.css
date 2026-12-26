@@ -351,12 +351,11 @@ main { padding-top: var(--h); }
 .intro-in {
   max-width: 1380px;
   margin-inline: auto;
-  padding: 0 var(--gut) clamp(20px, 3vw, 34px);
+  padding: clamp(8px, 1.5vw, 18px) var(--gut) clamp(24px, 3.6vw, 40px);
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 32px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
 }
 .intro-badge {
   display: inline-flex;
@@ -1106,28 +1105,23 @@ html[dir="rtl"] .f-tag { text-align: right; }
   .rev-chip { font-size: 0.6rem; padding: 3px 7px; inset-block-end: 6px; inset-inline-start: 6px; }
 }
 
-/* ===== v12: Dynamic Featured Main Product ===== */
-.card.is-featured {
-  order: -1;
-  border-color: var(--red);
-  box-shadow: 0 0 0 1px var(--red), var(--shadow-md);
+/* ===== v16: Editorial Product Card Story (Equal Product Dignity) ===== */
+.card-top {
+  justify-content: flex-start;
+  min-height: 24px;
+  margin-bottom: 8px;
 }
-.featured-badge {
-  position: absolute;
-  inset-inline-start: 10px;
-  top: 10px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: var(--red);
-  color: #fff;
-  font: 800 0.72rem/1 var(--body);
-  padding: 6px 10px;
-  border-radius: 999px;
-  box-shadow: 0 4px 12px rgba(200, 40, 30, 0.35);
+.card-story {
+  font: 400 0.84rem/1.55 var(--body);
+  color: rgba(15, 17, 21, 0.72);
+  margin: 2px 0 10px;
+  padding-inline-start: 10px;
+  border-inline-start: 2.5px solid var(--red);
 }
-.featured-badge::before {
-  content: "★";
-  color: var(--yellow);
+@media (max-width: 640px) {
+  .card-story {
+    font-size: 0.76rem;
+    line-height: 1.5;
+    padding-inline-start: 8px;
+  }
 }
