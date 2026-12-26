@@ -16,8 +16,9 @@ window.CAB_CONFIG = {
   tiktok: "https://www.tiktok.com/@cab.inside?_r=1&_t=ZS-9C69n12kv7l",
   deliveryFeeBatna: 250,
   orderPrefix: "CAB",
+  featuredProduct: "old-school-casual-scarf", // Change this single slug to promote any new drop as the main #1 product
   products: {
-    "old-school-casual-scarf": { status: "low", label: "status.vlow", price: 1500 },
+    "old-school-casual-scarf": { status: "low", price: 1500 },
     "double-sided-scarf": { status: "low", price: 1500 },
     "1932-cab-cap": { status: "low", price: 2000 },
     "les-doyens-des-aures": { status: "soldout" }

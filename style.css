@@ -849,7 +849,7 @@ html[dir="rtl"] .f-tag { text-align: right; }
 .k-pic img + img, .k-pic img:first-child:not(:last-child) { height: auto; }
 .k-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.94rem; }
 .k-price { font-weight: 800; color: var(--blue); font-variant-numeric: tabular-nums; }
-.k-stock { font-size: 0.76rem; font-weight: 700; color: var(--red); }
+.k-stock { font-size: 0.76rem; font-weight: 700; color: var(--green); }
 .k-q { display: flex; justify-content: space-between; align-items: center; margin-top: auto; gap: 8px; }
 .k-step { display: inline-flex; direction: ltr; align-items: center; border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
 .k-step span { min-width: 28px; text-align: center; font-weight: 700; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
@@ -1104,4 +1104,30 @@ html[dir="rtl"] .f-tag { text-align: right; }
   .rev-tabs { display: flex; width: 100%; }
   .rev-tab { flex: 1 1 auto; justify-content: center; padding: 0 10px; font-size: 0.78rem; }
   .rev-chip { font-size: 0.6rem; padding: 3px 7px; inset-block-end: 6px; inset-inline-start: 6px; }
+}
+
+/* ===== v12: Dynamic Featured Main Product ===== */
+.card.is-featured {
+  order: -1;
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px var(--red), var(--shadow-md);
+}
+.featured-badge {
+  position: absolute;
+  inset-inline-start: 10px;
+  top: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--red);
+  color: #fff;
+  font: 800 0.72rem/1 var(--body);
+  padding: 6px 10px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(200, 40, 30, 0.35);
+}
+.featured-badge::before {
+  content: "★";
+  color: var(--yellow);
 }

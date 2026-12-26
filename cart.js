@@ -49,7 +49,7 @@
     buy: ['Buy', 'Acheter', 'شراء'],
     add: ['Add to cart', 'Ajouter', 'أضف للسلة'],
     added: ['Added ✓', 'Ajouté ✓', 'تمت الإضافة ✓'],
-    lowBadge: ['Limited stock', 'Stock limité', 'كمية قليلة'],
+    lowBadge: ['Almost sold out', 'Bientôt épuisé', 'قريب من النفاد'],
     vlowBadge: ['Very limited stock', 'Quantité très limitée', 'كمية جد محدودة'],
     toastAdded: ['Added to cart', 'Ajouté au panier', 'تمت الإضافة إلى السلة'],
     viewCart: ['View cart', 'Voir le panier', 'عرض السلة'],
